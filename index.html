@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResCraft</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.2/css/all.min.css"/>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.8.0/html2pdf.bundle.min.js"></script>
+    <script src="login-script.js"></script>
+    <script src="script.js"></script>
+    <link rel="icon" href="Logo/SRA_Logo.ico">
+    <script>
+        // Check authentication on page load
+        if (!JSON.parse(localStorage.getItem('resumeMakerSession'))) {
+            window.location.href = 'login.html';
+        }
+    </script>
+</head>
+<body>
+
+<div class="nav">
+    <div class="user-info">
+        <span id="userName"></span>
+        <button id="colorToggle" class="navbtn color-toggle-btn" title="Change Theme"><i class="fas fa-palette"></i></button>
+        <button onclick="logout()" class="navbtn logout-btn" title="Logout"><i class="fas fa-sign-out-alt"></i></button>
+    </div>
+    
+    <!-- Color Theme Selector -->
+    <div id="colorSelector" class="color-selector hidden">
+        <div class="color-selector-title">Choose Theme</div>
+        <div class="color-options">
+            <button class="color-option" data-theme="purple" title="Purple Theme" onclick="changeTheme('purple')">
+                <span class="color-swatch" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"></span>
+                <span class="color-name">Purple</span>
+            </button>
+            <button class="color-option" data-theme="blue" title="Blue Theme" onclick="changeTheme('blue')">
+                <span class="color-swatch" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);"></span>
+                <span class="color-name">Blue</span>
+            </button>
+            <button class="color-option" data-theme="green" title="Green Theme" onclick="changeTheme('green')">
+                <span class="color-swatch" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);"></span>
+                <span class="color-name">Green</span>
+            </button>
+            <button class="color-option" data-theme="pink" title="Pink Theme" onclick="changeTheme('pink')">
+                <span class="color-swatch" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);"></span>
+                <span class="color-name">Pink</span>
+            </button>
+            <button class="color-option" data-theme="orange" title="Orange Theme" onclick="changeTheme('orange')">
+                <span class="color-swatch" style="background: linear-gradient(135deg, #ff9a56 0%, #ff6a88 100%);"></span>
+                <span class="color-name">Orange</span>
+            </button>
+            <button class="color-option" data-theme="teal" title="Teal Theme" onclick="changeTheme('teal')">
+                <span class="color-swatch" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);"></span>
+                <span class="color-name">Teal</span>
+            </button>
+            <button class="color-option" data-theme="indigo" title="Indigo Theme" onclick="changeTheme('indigo')">
+                <span class="color-swatch" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"></span>
+                <span class="color-name">Indigo</span>
+            </button>
+            <button class="color-option" data-theme="red" title="Red Theme" onclick="changeTheme('red')">
+                <span class="color-swatch" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);"></span>
+                <span class="color-name">Red</span>
+            </button>
+            <div class="color-option custom-color-option" data-theme="custom" title="Custom Theme">
+                <span class="color-swatch custom-swatch" id="customSwatch" style="background: #667eea;"></span>
+                <input type="color" id="customThemeColor" value="#667eea" onchange="updateCustomSwatch(this.value)">
+                <span class="color-name">Custom</span>
+                <button type="button" class="custom-theme-button" onclick="applyCustomTheme()">Apply</button>
+            </div>
+        </div>
+    </div>
+    
+    <button id="cmd" onclick="printpdf()" class="navbtn download-btn"><i class="fas fa-download"></i></button>
+    <button type="button" class="navbtn save-btn" onclick="saveCurrentResume()"><i class="fas fa-save"></i></button>
+    <button type="button" class="navbtn dashboard-btn" onclick="window.location.href='dashboard.html'"><i class="fas fa-tachometer-alt"></i></button>
+    <button class="navbtn home-btn" onclick="window.location.reload()"><i class="fas fa-home"></i></button>
+    </div>
+
+    <div class="resume" id="resume">
+        <section id="print">
+             <div class="head">
+                <div class="main">
+                    <span class="name" contenteditable="true">Mr/Ms</span>&nbsp<span class="name" contenteditable="true">NAME</span>
+                    <div class="post" contenteditable="true">YOUR JOB PROFILE</div>
+                </div>
+                <div class="contacts">
+                <span contenteditable="true" class="content">231-3212-2132</span><span class="symbol"> <i class="fas fa-phone"></i></span><br>
+                <span contenteditable="true" class="content">samplemail@email.in</span><span class="symbol"> <i class="fas fa-envelope"></i></span><br>
+                <span contenteditable="true" class="content">linkedin/username.com</span><span class="symbol"> <i class="fab fa-linkedin"></i></span><br>
+                <span contenteditable="true" class="content">sample street-India</span><span class="symbol">&nbsp<i class="fas fa-map-marker-alt"></i></i></span>
+                </div>
+            </div>
+        
+            <div class="line"></div>
+            <div class="mainbody">
+                <div class="leftside">
+                <span class="title">MY SKILLS</span><br><br><div>
+                <div class="skill"><span><input type="checkbox" class="input-checkbox"></span><span><i class="fas fa-chevron-circle-right"></i></span>&nbsp;<span contenteditable="true">write your skill here</span></div>
+                <div id="skills"></div>
+                <button id="skilladd" type="button" class="btn btn-success" onclick="addskill()"><i class="fas fa-plus-circle"></i> Skill</button>&nbsp
+                <button id="skillrem" type="button" class="btn btn-danger" onclick="remskill(event)"><i class="fas fa-minus-circle"></i> Skill</button></div>
+                <br><span class="title">LANGUAGES</span><br><br><div>
+                <div class="language"><span><input type="checkbox" class="input-checkbox"></span><span contenteditable="true">LANGUAGE</span>&nbsp-&nbsp<span contenteditable="true">level u know</span></div>
+                <div id="languages"></div>
+                <button id="langadd" type="button" class="btn btn-success" onclick="addLang()"><i class="fas fa-plus-circle"></i> Language</button>
+                &nbsp
+                <button id="langrem" type="button" class="btn btn-danger" onclick="remLang(event)"><i class="fas fa-minus-circle"></i> Language</button></div>
+                <br><span class="title">ACHIEVEMENTS</span><br><br><div>
+                <div class="achieve" ><span><input type="checkbox" class="input-checkbox"></span><span contenteditable="true">Write your achievement</span></div>
+                <div id="achievement"></div>
+                <button id="achadd" type="button" class="btn btn-success" onclick="addAch()"><i class="fas fa-plus-circle"></i> Achievement</button>
+                &nbsp
+                <button id="achrem" type="button" class="btn btn-danger" onclick="remAch(event)" style="margin-top: 0;"><i class="fas fa-minus-circle"></i> Achievement</button></div>
+                <br><span class="title">INTERESTS</span><br><br><div>
+                <div class="achieve" ><span><input type="checkbox" class="input-checkbox"></span><span contenteditable="true">Write interest</span></div>
+                <div id="interest"></div>
+                <button id="Intadd" type="button" class="btn btn-success" onclick="addInt()"><i class="fas fa-plus-circle"></i> Interest</button>
+                &nbsp
+                <button id="Intrem" type="button" class="btn btn-danger" onclick="remInt(event)"><i class="fas fa-minus-circle"></i> Interest</button></div>
+                </div>
+                
+                <div class="border"></div>
+                <div class="rightside">
+                <span class="title">EDUCATION</span><br><br><div>
+                <div id="education">
+                    <div class="edublock">
+                        <span><input type="checkbox" class="input-checkbox"></span>
+                        <span class="education-head" contenteditable="true">YOUR DEGREE</span>
+                        <div ><span contenteditable="true">Institute name</span> - <span contenteditable="true">Passing Year</span></div>
+                        <div class="marks-section"><span contenteditable="true">CGPA/Percentage: </span><span contenteditable="true">8.5/85%</span></div>
+                    </div>
+                </div>
+                    
+                <button id="eduadd" type="button" class="btn btn-success" onclick="addedu()"><i class="fas fa-plus-circle"></i> Education</button>
+                &nbsp
+                <button id="edurem" type="button" class="btn btn-danger" onclick="remedu(event)"><i class="fas fa-minus-circle"></i> Education</button></div>
+                <br>
+
+
+                <span class="title">CERTIFICATION</span><br><br><div>
+                    <div id="certification">
+                        <div class="certblock">
+                            <span><input type="checkbox" class="input-checkbox"></span>
+                            <span class="cert-head" contenteditable="true">CERTIFICATION NAME</span>
+                            <div ><span contenteditable="true">Institute name</span> - <span contenteditable="true">Year</span></div>
+                        </div>
+                    </div>
+                        
+                    <button id="certadd" type="button" class="btn btn-success" onclick="addcert()"><i class="fas fa-plus-circle"></i> Certification</button>
+                    &nbsp
+                    <button id="certrem" type="button" class="btn btn-danger" onclick="remcert(event)"><i class="fas fa-minus-circle"></i> Certification</button></div>
+                    <br>
+
+                <div class="new-section-div"><div><span><input type="checkbox" class="input-checkbox"></span><span class="title" contenteditable="true">NEW SECTION</span><br><br>
+                <div contenteditable="true">
+
+
+                    
+                This is the description part of your new section. Try to stay within limit and write something which has less 
+                than 400 characters. The spaces and symbols you use will also be included so use them for an indentation effect.</div>
+                </div>
+                    
+                <div id="newsec"></div>
+                <button id="secadd" type="button" class="btn btn-success" onclick="addsec()"><i class="fas fa-plus-circle"></i> Section</button>
+                &nbsp
+                <button id="secrem" type="button" class="btn btn-danger" onclick="remsec(event)"><i class="fas fa-minus-circle"></i> Section</button>
+            </div>
+            </div>
+        </section>
+     </div>
+
+
+</body>
+</html>
